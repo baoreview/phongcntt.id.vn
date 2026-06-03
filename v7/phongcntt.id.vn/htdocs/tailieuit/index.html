@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tài Liệu IT - Phòng CNTT</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<style>
+/* ===== RESET & BODY ===== */
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  font-family: Arial;
+  background: url('https://images.unsplash.com/photo-1588776814546-ec7e2c0bde6c') no-repeat center/cover;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(255,255,255,0.92);
+  z-index: -1;
+}
+
+/* ===== LAYOUT ===== */
+.container { max-width: 1200px; margin: auto; padding: 15px }
+
+/* ===== HEADER ===== */
+.header {
+  text-align: center;
+  background: #fff;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+.logo { width: 90px; margin-bottom: 10px; cursor: pointer; animation: shake 3s infinite; }
+@keyframes shake {
+  0%   { transform: rotate(0deg)  }
+  25%  { transform: rotate(2deg)  }
+  50%  { transform: rotate(0deg)  }
+  75%  { transform: rotate(-2deg) }
+  100% { transform: rotate(0deg)  }
+}
+.header h2 { color: red; margin: 5px }
+.header h3 { color: #0b57d0; margin: 5px }
+
+/* ===== BANNER SLIDER ===== */
+.banner  { overflow: hidden; border-radius: 10px; margin-top: 10px; }
+.slides  { display: flex; transition: 0.5s; }
+.slides img { width: 100%; flex-shrink: 0; aspect-ratio: 16/7; object-fit: cover; }
+
+/* ===== MENU ===== */
+.menu {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 15px 0;
+  flex-wrap: wrap;
+}
+.menu-btn {
+  display: flex; align-items: center; gap: 6px;
+  padding: 10px 18px; border: none; border-radius: 40px;
+  color: #fff; font-weight: bold; cursor: pointer;
+  font-size: 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2); transition: 0.25s;
+  text-decoration: none;
+}
+.menu-btn:hover { transform: scale(1.08); }
+.menu-btn img { width: 26px; height: 26px; border-radius: 6px; background: #fff; padding: 2px; object-fit: contain; }
+
+/* Màu nền khác nhau cho từng nút */
+.btn-eheal    { background: linear-gradient(135deg,#0b57d0,#1e88e5); }
+.btn-benhvien { background: linear-gradient(135deg,#6a1a8a,#9c27b0); }
+.btn-lichtruc { background: linear-gradient(135deg,#1a6a2a,#2e7d32); }
+.btn-tailieu  { background: linear-gradient(135deg,#b45309,#f59e0b); }
+.btn-driver   { background: linear-gradient(135deg,#155e75,#0891b2); }
+.btn-dev      { background: linear-gradient(135deg,#7f1d1d,#ef4444); }
+.btn-home     { background: linear-gradient(135deg,#374151,#6b7280); }
+.btn-active   { outline: 3px solid #fff; box-shadow: 0 0 0 4px rgba(0,0,0,0.3); transform: scale(1.05); }
+
+/* ===== TRANG NỘI DUNG ===== */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ===== BÀI VIẾT TÀI LIỆU ===== */
+.doc-title {
+  background: linear-gradient(135deg,#b45309,#f59e0b);
+  color: #fff; text-align: center;
+  padding: 16px; font-size: 20px; font-weight: bold;
+  border-radius: 10px; margin-top: 20px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+}
+.doc-meta {
+  background: #fff8e6; border-left: 5px solid #f59e0b;
+  padding: 10px 15px; border-radius: 6px;
+  margin: 10px 0; font-size: 13px; color: #666;
+}
+.doc-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  margin-top: 15px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+.section-h2 {
+  color: #fff; background: linear-gradient(135deg,#0b57d0,#1e88e5);
+  padding: 10px 16px; border-radius: 8px;
+  margin: 20px 0 12px; font-size: 16px; font-weight: bold;
+}
+.section-h3 {
+  color: #b45309; border-left: 4px solid #f59e0b;
+  padding: 6px 12px; background: #fff8e6;
+  border-radius: 0 6px 6px 0; margin: 16px 0 8px;
+  font-size: 15px; font-weight: bold;
+}
+.section-h4 {
+  color: #1a6a2a; border-left: 3px solid #2e7d32;
+  padding: 5px 10px; background: #f0fdf4;
+  border-radius: 0 6px 6px 0; margin: 12px 0 6px;
+  font-size: 14px; font-weight: bold;
+}
+
+/* Quy trình flow */
+.flow-box {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 0; margin: 16px auto; max-width: 450px;
+}
+.flow-step {
+  background: linear-gradient(135deg,#0b57d0,#1e88e5);
+  color: #fff; padding: 10px 30px; border-radius: 8px;
+  font-weight: bold; text-align: center; width: 100%;
+  font-size: 14px;
+}
+.flow-arrow {
+  font-size: 22px; color: #0b57d0; line-height: 1.2;
+}
+
+/* Bảng */
+.doc-table {
+  width: 100%; border-collapse: collapse; margin: 12px 0;
+  font-size: 13px;
+}
+.doc-table th {
+  background: #0b57d0; color: #fff;
+  padding: 8px 10px; text-align: left;
+}
+.doc-table td {
+  padding: 7px 10px; border-bottom: 1px solid #e5e7eb;
+  vertical-align: top;
+}
+.doc-table tr:nth-child(even) td { background: #f8f9ff; }
+.doc-table tr:hover td { background: #e8f0fe; }
+
+/* Danh sách */
+.doc-list { margin: 8px 0 8px 18px; padding: 0; }
+.doc-list li { margin: 5px 0; font-size: 14px; }
+
+/* Badge mức độ */
+.badge-cao  { background:#ef4444;color:#fff;padding:2px 8px;border-radius:12px;font-size:12px;font-weight:bold; }
+.badge-trung{ background:#f59e0b;color:#fff;padding:2px 8px;border-radius:12px;font-size:12px;font-weight:bold; }
+.badge-thap { background:#22c55e;color:#fff;padding:2px 8px;border-radius:12px;font-size:12px;font-weight:bold; }
+
+/* Thẻ ghi chú */
+.note-box {
+  background: #fff3cd; border-left: 4px solid #ffc107;
+  padding: 10px 14px; border-radius: 6px;
+  margin: 10px 0; font-size: 13px;
+}
+.info-box {
+  background: #d1ecf1; border-left: 4px solid #17a2b8;
+  padding: 10px 14px; border-radius: 6px;
+  margin: 10px 0; font-size: 13px;
+}
+.warn-box {
+  background: #f8d7da; border-left: 4px solid #dc3545;
+  padding: 10px 14px; border-radius: 6px;
+  margin: 10px 0; font-size: 13px;
+}
+
+/* ===== TRANG ĐANG PHÁT TRIỂN ===== */
+.dev-page {
+  text-align: center; padding: 60px 20px;
+  background: #fff; border-radius: 12px;
+  margin-top: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+.dev-icon { font-size: 80px; margin-bottom: 20px; animation: spin 4s linear infinite; }
+@keyframes spin { 0%{transform:rotate(0deg)} 100%{transform:rotate(360deg)} }
+.dev-title { font-size: 28px; font-weight: bold; color: #ef4444; margin-bottom: 10px; }
+.dev-desc  { color: #666; font-size: 15px; }
+
+/* ===== NHẠC NỀN ===== */
+#musicBtn {
+  position: fixed; bottom: 20px; left: 20px;
+  width: 38px; height: 38px; border-radius: 50%; border: none;
+  background: linear-gradient(135deg,#0b57d0,#1e88e5);
+  color: #fff; font-size: 20px; cursor: pointer;
+  z-index: 9000; box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+  transition: transform 0.2s;
+  display: flex; align-items: center; justify-content: center;
+}
+#musicBtn:hover { transform: scale(1.12); }
+#musicBtn.muted { background: #aaa; }
+
+/* ===== BONG BÓNG THÔNG BÁO ===== */
+#notifBubble {
+  position: fixed; bottom: 80px; right: 20px; max-width: 300px;
+  background: #fff; border-radius: 18px 18px 4px 18px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.25); padding: 14px 16px 14px 14px;
+  z-index: 99999; display: none;
+  animation: notifIn 0.4s cubic-bezier(.175,.885,.32,1.275) forwards;
+  border-left: 4px solid #0b57d0;
+}
+#notifBubble.show { display: flex; }
+@keyframes notifIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.9); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);   }
+}
+.notif-avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: linear-gradient(135deg,#0b57d0,#1e88e5);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0; margin-right: 10px;
+}
+.notif-body  { flex: 1; }
+.notif-title { font-weight: bold; color: #0b57d0; font-size: 13px; margin-bottom: 4px; }
+.notif-msg   { color: #333; font-size: 13px; line-height: 1.5; white-space: pre-line; }
+.notif-close { position: absolute; top: 6px; right: 8px; background: none; border: none; font-size: 16px; cursor: pointer; color: #999; line-height: 1; }
+
+/* ===== POPUP DEVTOOLS ===== */
+#overlay { position:fixed;top:0;left:0;width:100%;height:100%;backdrop-filter:blur(5px);background:rgba(0,0,0,0.3);display:none;z-index:9998; }
+#popup { position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0.8);background:#1e1e1e;color:#fff;padding:25px 35px;border-radius:12px;font-size:18px;text-align:center;z-index:9999;opacity:0;transition:all 0.3s ease;box-shadow:0 10px 30px rgba(0,0,0,0.5); }
+#popup.show { opacity:1;transform:translate(-50%,-50%) scale(1); }
+
+/* ===== LỊCH TRỰC NHÚNG ===== */
+.iframe-wrap {
+  background: #fff; border-radius: 10px; overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-top: 15px;
+  min-height: 600px;
+}
+
+/* Mục lục tài liệu */
+.toc-box {
+  background: #fff; border-radius: 10px; padding: 16px 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-top: 15px;
+}
+.toc-title { font-weight: bold; color: #0b57d0; margin-bottom: 10px; font-size: 16px; }
+.toc-list  { list-style: none; padding: 0; margin: 0; }
+.toc-list li { padding: 6px 0; border-bottom: 1px dashed #ddd; }
+.toc-list a  { text-decoration: none; color: #333; font-size: 14px; }
+.toc-list a:hover { color: #0b57d0; }
+
+/* Responsive */
+@media(max-width:768px){
+  .menu { gap: 6px; }
+  .doc-table { font-size: 12px; }
+}
+@media(max-width:600px){
+  .menu-btn { padding: 8px 12px; font-size: 12px; }
+  .menu-btn img { width: 22px; height: 22px; }
+  #mainMenu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .menu-row-top {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+  }
+  .menu-row-bottom {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  #btnHome { display: none !important; }
+}
+@media(min-width:601px){
+  .menu-row-top, .menu-row-bottom { display: contents; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+<div class="header">
+    <img class="logo" src="/quanly/logo.webp" onclick="window.location.href='/'" alt="Logo">
+    <div class="banner">
+      <div class="slides" id="slides">
+        <img src="/quanly/sile1.jpg" onerror="this.style.display='none'" />
+        <img src="/quanly/sile3.jpg" onerror="this.style.display='none'" />
+        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200&h=525&fit=crop" />
+      </div>
+    </div>
+    <h2>Phòng Công Nghệ Thông Tin</h2>
+    <h3>Bệnh Viện Ung Bướu Nghệ An</h3>
+    <div id="clock" style="font-family:sans-serif;font-weight:bold;margin-top:5px;"></div>
+  </div>
+
+  <!-- MENU -->
+  <div class="menu" id="mainMenu">
+    <a class="menu-btn btn-home" id="btnHome" href="/">🏠 Trang Chủ</a>
+
+    <div class="menu-row-top">
+      <button class="menu-btn btn-eheal" onclick="openEheal()"><img src="/quanly/blogo.png" onerror="this.style.display='none'" />EHEAL</button>
+      <a class="menu-btn btn-benhvien" href="https://phr.benhvienungbuounghean.vn" target="_blank" rel="noopener"><img src="/quanly/sotay.jpg" onerror="this.style.display='none'" />Bệnh Án Điện Tử</a>
+    </div>
+
+    <div class="menu-row-bottom">
+      <a class="menu-btn btn-lichtruc" id="btnLichtruc" href="/lichtruc2026">📅 Lịch Trực 2026</a>
+      <a class="menu-btn btn-tailieu btn-active" id="btnTailieu" href="/tailieuit">📚 Tài Liệu IT</a>
+      <a class="menu-btn btn-dev" id="btnDev" href="/4">🚧 Đang Phát Triển</a>
+      <a class="menu-btn btn-driver" href="https://bom.so/setuppc" target="_blank" rel="noopener">💾 Driver PC</a>
+    </div>
+  </div>
+
+  <!-- ==================== TRANG CHỦ ==================== -->
+  <div class="page" id="page-home">
+    <div class="note-box" style="margin-top:15px;">
+      👋 Chào mừng đến với trang nội bộ <b>Phòng CNTT - BV Ung Bướu Nghệ An</b>. Sử dụng menu ở trên để di chuyển giữa các mục.
+    </div>
+
+    <!-- Người trực -->
+    <div id="labelUser" style="color:red;font-weight:bold;text-align:center;margin-top:12px;">Người Trực:</div>
+    <div class="main-truc" id="mainUser" style="position:relative;overflow:hidden;z-index:0;color:#fff;padding:12px;font-weight:bold;font-size:16px;text-shadow:3px 3px 8px rgba(0,0,0,0.6);margin-top:5px;text-align:center;border-radius:10px;background:#2b6cb0;"></div>
+  </div>
+
+  <!-- ==================== TRANG LỊCH TRỰC 2026 ==================== -->
+  <div class="page" id="page-lichtruc">
+    <div class="doc-title" style="background:linear-gradient(135deg,#1a6a2a,#2e7d32);">
+      📅 Lịch Trực 2026 - Phòng CNTT
+    </div>
+    <div class="iframe-wrap">
+      <iframe src="/lichtruc2026" style="width:100%;height:700px;border:none;" title="Lịch Trực 2026"></iframe>
+    </div>
+    <div class="info-box" style="margin-top:12px;">
+      💡 Nếu không tải được, <a href="/lichtruc2026" style="color:#0b57d0;">nhấn vào đây</a> để mở trực tiếp.
+    </div>
+  </div>
+
+  <!-- ==================== TRANG TÀI LIỆU IT ==================== -->
+  <div class="page active" id="page-tailieu">
+
+    <div class="doc-title">
+      📚 Quy Trình Xử Lý Sự Cố Mạng LAN – Phần Mềm HIS, LIS, PACS
+    </div>
+    <div class="doc-meta">
+      🏥 Sở Y Tế Nghệ An – Bệnh Viện Ung Bướu Nghệ An &nbsp;|&nbsp; 📅 Năm 2025
+    </div>
+
+    <!-- Mục lục -->
+    <div class="toc-box">
+      <div class="toc-title">📋 Mục Lục</div>
+      <ul class="toc-list">
+        <li><a href="#" onclick="scrollTo('s1')">1. Định nghĩa sự cố</a></li>
+        <li><a href="#" onclick="scrollTo('s2')">2. Một số dạng sự cố phổ biến</a></li>
+        <li><a href="#" onclick="scrollTo('s3')">3. Quy trình xử lý sự cố tổng quát</a></li>
+        <li><a href="#" onclick="scrollTo('s4')">4. Chi tiết quy trình xử lý</a></li>
+        <li><a href="#" onclick="scrollTo('s5')">5. Khắc phục tạm thời</a></li>
+        <li><a href="#" onclick="scrollTo('s6')">6. Thông tin máy chủ</a></li>
+        <li><a href="#" onclick="scrollTo('s7')">7. Dải IP theo khu vực</a></li>
+      </ul>
+    </div>
+
+    <div class="doc-card">
+
+      <!-- ===== PHẦN 1 ===== -->
+      <div id="s1" class="section-h2">1. Định Nghĩa Sự Cố</div>
+
+      <div class="section-h3">🔌 Sự cố mạng</div>
+      <p>Là tình trạng gián đoạn hoặc mất kết nối trong hệ thống mạng máy tính, khiến các thiết bị không thể giao tiếp hoặc truyền dữ liệu với nhau một cách bình thường.</p>
+
+      <div class="section-h3">🖥️ Sự cố phần cứng</div>
+      <p>Là lỗi hoặc hỏng hóc xảy ra ở các thiết bị vật lý trong hệ thống máy tính hoặc mạng, làm ảnh hưởng đến hiệu suất hoặc ngừng hoàn toàn chức năng của thiết bị.</p>
+
+      <div class="section-h3">💾 Sự cố phần mềm</div>
+      <p>Là lỗi xảy ra trong quá trình hoạt động của chương trình máy tính, khiến phần mềm hoạt động sai, bị treo, chậm hoặc không thực hiện đúng chức năng.</p>
+
+      <!-- ===== PHẦN 2 ===== -->
+      <div id="s2" class="section-h2">2. Một Số Dạng Sự Cố Phổ Biến</div>
+
+      <div class="section-h3">🔧 Sự cố phần cứng & mạng</div>
+      <ul class="doc-list">
+        <li>Hỏng ổ cứng (không thể đọc/ghi dữ liệu)</li>
+        <li>Lỗi RAM (khiến máy tính treo, khởi động lại liên tục)</li>
+        <li>Card mạng không hoạt động</li>
+        <li>Cáp mạng bị hỏng, đầu nối RJ45 lỏng, switch hoặc router bị lỗi, IP trùng, sai gateway, sai subnet mask</li>
+        <li>Thiết bị mạng lỗi: Switch, hub, router hoặc card mạng hỏng</li>
+        <li>Tốc độ truyền tải chậm: Do băng thông quá tải, nhiễu tín hiệu, hoặc virus</li>
+        <li>Không truy cập được Internet: Dù kết nối LAN vẫn còn, nguyên nhân có thể do DNS, modem, hoặc ISP</li>
+      </ul>
+
+      <div class="section-h3">💻 Sự cố phần mềm (HIS/LIS/PACS)</div>
+      <ul class="doc-list">
+        <li>Lỗi hiển thị giao diện hoặc dữ liệu sai</li>
+        <li>Không thể đăng nhập vào hệ thống hoặc mất kết nối cơ sở dữ liệu</li>
+        <li>Lỗi nghiệp vụ (ví dụ: sai công thức tính, sai báo cáo)</li>
+        <li>Xuất hiện thông báo lỗi bất thường</li>
+        <li>Chậm hoặc treo hệ thống</li>
+        <li>Lỗi phân quyền: nhân viên không truy cập được đúng chức năng</li>
+        <li>Không in được phiếu chỉ định, hóa đơn: do lỗi driver máy in hoặc không kết nối với phần mềm</li>
+        <li>Không tương thích với trình duyệt hoặc hệ điều hành mới</li>
+        <li>Không hiển thị hình ảnh DICOM: do lỗi phần mềm viewer, lỗi định dạng file</li>
+        <li>Hình ảnh bị lỗi, mờ, mất một phần: do lỗi truyền tải hoặc nén dữ liệu</li>
+        <li>Không lưu trữ được hình ảnh sau chụp: do hết dung lượng lưu trữ hoặc lỗi kết nối với máy chụp</li>
+        <li>Không truy xuất được hình ảnh cũ: do lỗi cơ sở dữ liệu hoặc mất liên kết với kho lưu trữ</li>
+        <li>Chậm tải hình ảnh: do băng thông yếu hoặc server PACS quá tải</li>
+        <li>Chỉ định xét nghiệm từ HIS không gửi sang LIS</li>
+        <li>Kết quả xét nghiệm từ LIS không cập nhật về HIS</li>
+        <li>Dữ liệu bị mất hoặc truyền không đầy đủ (thiếu chỉ tiêu, sai định dạng)</li>
+      </ul>
+
+      <!-- ===== PHẦN 3 ===== -->
+      <div id="s3" class="section-h2">3. Quy Trình Xử Lý Sự Cố Tổng Quát</div>
+      <div class="flow-box">
+        <div class="flow-step">🔍 Phát hiện sự cố</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-step">📝 Ghi nhận &amp; phân loại</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-step">📊 Xác định phạm vi ảnh hưởng</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-step">🔬 Chẩn đoán nguyên nhân</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-step">🛠️ Xử lý tạm thời nếu có thể</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-step">📞 Chuyển cấp nếu vượt khả năng</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-step">✅ Xác nhận hoạt động lại bình thường</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-step">📋 Ghi lại – đánh giá – rút kinh nghiệm</div>
+      </div>
+
+      <!-- ===== PHẦN 4 ===== -->
+      <div id="s4" class="section-h2">4. Chi Tiết Quy Trình Xử Lý</div>
+
+      <div class="section-h3">📝 Ghi nhận &amp; mô tả sự cố</div>
+      <p>Người dùng báo lỗi (trực tiếp, điện thoại, nhóm Zalo...). Ghi nhận thông tin ban đầu:</p>
+      <ul class="doc-list">
+        <li>Thời gian phát sinh</li>
+        <li>Địa điểm / phòng ban</li>
+        <li>Biểu hiện lỗi (mạng không truy cập, phần mềm đơ, truy cập lỗi...)</li>
+        <li>Ảnh hưởng (riêng lẻ / toàn hệ thống)</li>
+      </ul>
+      <div class="info-box">→ Ghi thông tin sự cố vào file Excel theo dõi.</div>
+
+      <div class="section-h3">🗂️ Phân loại sự cố theo nhóm</div>
+      <table class="doc-table">
+        <thead><tr><th>Nhóm lỗi</th><th>Ví dụ</th></tr></thead>
+        <tbody>
+          <tr><td><b>Lỗi mạng</b></td><td>Mất kết nối LAN, WiFi, Internet, không truy cập máy chủ</td></tr>
+          <tr><td><b>Lỗi phần mềm</b></td><td>HIS/LIS/PACS đơ, không đăng nhập được, lỗi giao diện...</td></tr>
+          <tr><td><b>Lỗi phần cứng liên quan</b></td><td>Switch chết, ổ cứng server lỗi, máy client hỏng</td></tr>
+        </tbody>
+      </table>
+
+      <div class="section-h3">📊 Xác định phạm vi ảnh hưởng</div>
+      <table class="doc-table">
+        <thead><tr><th>Mức độ</th><th>Mô tả</th><th>Ví dụ</th></tr></thead>
+        <tbody>
+          <tr><td><span class="badge-cao">Cao</span></td><td>Hệ thống ngưng toàn bộ, ảnh hưởng viện rộng</td><td>Không vào được HIS, PACS không nhận ảnh</td></tr>
+          <tr><td><span class="badge-trung">Trung</span></td><td>Lỗi 1 phần chức năng, ảnh hưởng cục bộ</td><td>Không in phiếu, lỗi tìm kiếm thuốc, không hiển thị ảnh</td></tr>
+          <tr><td><span class="badge-thap">Thấp</span></td><td>Lỗi nhỏ, không ảnh hưởng quy trình chính</td><td>Giao diện hiển thị sai font, ảnh PACS chậm</td></tr>
+        </tbody>
+      </table>
+
+      <div class="section-h3">🔎 Kiểm tra &amp; xác định nguyên nhân</div>
+
+      <div class="section-h4">Kiểm tra sơ bộ</div>
+      <table class="doc-table">
+        <thead><tr><th>Thứ cần kiểm tra</th><th>Câu hỏi cần đặt ra</th><th>Cách kiểm tra đơn giản</th></tr></thead>
+        <tbody>
+          <tr><td>1. Kết nối mạng</td><td>Máy có vào mạng không?</td><td>Mở trình duyệt, thử vào Google hoặc ping 8.8.8.8</td></tr>
+          <tr><td>2. Đăng nhập hệ thống</td><td>Có vào được HIS/LIS/PACS không?</td><td>Thử đăng nhập lại, kiểm tra user, mật khẩu</td></tr>
+          <tr><td>3. Kết nối cơ sở dữ liệu</td><td>Có lỗi từ server/phần mềm không?</td><td>Kiểm tra có báo "connection failed" hoặc "DB error" không</td></tr>
+          <tr><td>4. Thiết bị liên kết</td><td>Có nhận dữ liệu từ máy xét nghiệm/máy chụp không?</td><td>Xem thông tin gần nhất trong LIS/PACS, kiểm tra cáp</td></tr>
+          <tr><td>5. Dữ liệu có bị sai lệch/thiếu?</td><td>Có lỗi mapping/mã dịch vụ?</td><td>So sánh HIS – LIS – PACS cùng bệnh nhân đó</td></tr>
+        </tbody>
+      </table>
+
+      <div class="section-h4">Kiểm tra sự cố mạng</div>
+      <table class="doc-table">
+        <thead><tr><th>Bước kiểm tra</th><th>Mục tiêu</th><th>Cách thực hiện</th></tr></thead>
+        <tbody>
+          <tr><td>Kiểm tra kết nối vật lý</td><td>Xác định cáp mạng, switch, router có hoạt động không</td><td>Kiểm tra đèn tín hiệu, thay cáp thử</td></tr>
+          <tr><td>Ping địa chỉ IP</td><td>Kiểm tra thiết bị có phản hồi không</td><td><code>ping 192.168.x.x</code></td></tr>
+          <tr><td>Kiểm tra IP và cấu hình mạng</td><td>Xác định có bị trùng IP, sai DNS</td><td><code>ipconfig</code></td></tr>
+          <tr><td>Kiểm tra kết nối Internet</td><td>Kiểm tra kết nối ra ngoài</td><td>Ping thử 8.8.8.8 hoặc truy cập trang web</td></tr>
+          <tr><td>Xem log thiết bị mạng</td><td>Phát hiện lỗi từ switch/router</td><td>Truy cập giao diện quản lý hoặc xem syslog</td></tr>
+          <tr><td>Dùng công cụ mạng (nếu có)</td><td>Theo dõi băng thông, sự cố ngắt kết nối</td><td>Wireshark</td></tr>
+        </tbody>
+      </table>
+
+      <div class="section-h4">Kiểm tra sự cố phần cứng</div>
+      <table class="doc-table">
+        <thead><tr><th>Bước kiểm tra</th><th>Mục tiêu</th><th>Cách thực hiện</th></tr></thead>
+        <tbody>
+          <tr><td>Quan sát thiết bị</td><td>Kiểm tra có dấu hiệu hỏng hóc vật lý không</td><td>Kiểm tra đèn nguồn, nhiệt độ, âm thanh bất thường</td></tr>
+          <tr><td>Test thiết bị thay thế</td><td>Xác định phần cứng nào lỗi</td><td>Đổi RAM, ổ cứng, card mạng,... để kiểm tra</td></tr>
+          <tr><td>Dùng công cụ kiểm tra phần cứng</td><td>Phát hiện lỗi chi tiết</td><td>MemTest86 (kiểm tra RAM), CrystalDiskInfo (kiểm tra ổ cứng)</td></tr>
+          <tr><td>Kiểm tra BIOS/UEFI</td><td>Kiểm tra phần cứng cơ bản có nhận không</td><td>Kiểm tra thông số trong BIOS</td></tr>
+          <tr><td>Xem nhật ký hệ thống</td><td>Xem lỗi phần cứng được hệ điều hành ghi nhận</td><td>Windows Event Viewer</td></tr>
+        </tbody>
+      </table>
+
+      <div class="section-h4">Kiểm tra sự cố phần mềm</div>
+      <table class="doc-table">
+        <thead><tr><th>Bước kiểm tra</th><th>Mục tiêu</th><th>Cách thực hiện</th></tr></thead>
+        <tbody>
+          <tr><td>Khởi động lại phần mềm</td><td>Xác định lỗi tạm thời hay hệ thống</td><td>Tắt và mở lại ứng dụng</td></tr>
+          <tr><td>Kiểm tra log hoặc thông báo lỗi</td><td>Xác định nguyên nhân bên trong</td><td>Xem file log hoặc thông báo hiển thị</td></tr>
+          <tr><td>Kiểm tra phiên bản</td><td>Xác định có lỗi do không tương thích</td><td>So sánh với phiên bản hệ điều hành và phần mềm liên quan</td></tr>
+          <tr><td>Cài lại hoặc cập nhật phần mềm</td><td>Khắc phục lỗi cấu hình, lỗi phiên bản cũ</td><td>Gỡ và cài lại, cập nhật bản mới nhất</td></tr>
+          <tr><td>Thử phần mềm trên máy khác</td><td>Xác định lỗi do phần mềm hay môi trường máy</td><td>Chạy thử phần mềm ở môi trường khác</td></tr>
+          <tr><td>Kiểm tra cấu hình hệ thống</td><td>Đảm bảo phần mềm có đủ tài nguyên</td><td>RAM, ổ cứng, hệ điều hành hỗ trợ</td></tr>
+        </tbody>
+      </table>
+
+      <!-- ===== PHẦN 5 ===== -->
+      <div id="s5" class="section-h2">5. Khắc Phục Tạm Thời</div>
+
+      <div class="section-h3">🌐 Khắc phục tạm thời sự cố mạng</div>
+      <table class="doc-table">
+        <thead><tr><th>Sự cố</th><th>Khắc phục tạm thời</th></tr></thead>
+        <tbody>
+          <tr><td><b>Mất kết nối internet hoặc LAN</b></td><td>Thử khởi động lại switch, modem/router – Thay cáp mạng, đổi cổng kết nối – Kết nối Wi-Fi tạm nếu có – Cắm mạng từ máy khác đang hoạt động</td></tr>
+          <tr><td><b>Truy cập chậm / hay rớt mạng</b></td><td>Ngắt bớt thiết bị kết nối không cần thiết – Chuyển sang đường mạng dự phòng (nếu có) – Dùng IP tĩnh thay vì DHCP</td></tr>
+          <tr><td><b>Truy cập hệ thống qua IP nội bộ bị lỗi</b></td><td>Truy cập bằng IP thay vì tên miền – Dùng phần mềm TeamViewer/AnyDesk để thao tác từ xa qua máy đang hoạt động</td></tr>
+        </tbody>
+      </table>
+
+      <div class="section-h3">🏥 Khắc phục tạm thời phần mềm HIS</div>
+      <table class="doc-table">
+        <thead><tr><th>Sự cố</th><th>Khắc phục tạm thời</th></tr></thead>
+        <tbody>
+          <tr><td><b>Không đăng nhập được</b></td><td>Dùng tài khoản admin hoặc thử tài khoản khác – Kiểm tra lại quyền người dùng – Dùng máy khác đang đăng nhập được</td></tr>
+          <tr><td><b>HIS không tạo được phiếu chỉ định</b></td><td>Ghi nhận chỉ định thủ công trên giấy, chờ nhập lại sau – Nhập trên máy HIS khác nếu máy bị lỗi cục bộ</td></tr>
+          <tr><td><b>Không in được từ HIS</b></td><td>Kiểm tra chọn đúng máy in – In từ file PDF tạm xuất ra nếu có chức năng – Dùng máy in khác qua chia sẻ mạng nội bộ</td></tr>
+        </tbody>
+      </table>
+
+      <div class="section-h3">🧪 Khắc phục tạm thời phần mềm LIS</div>
+      <table class="doc-table">
+        <thead><tr><th>Sự cố</th><th>Khắc phục tạm thời</th></tr></thead>
+        <tbody>
+          <tr><td><b>Không nhận chỉ định từ HIS</b></td><td>Nhập tay thông tin xét nghiệm vào LIS – Ghi lại thông tin bệnh nhân để nhập sau khi khôi phục</td></tr>
+          <tr><td><b>Không nhận dữ liệu từ máy xét nghiệm</b></td><td>Nhập kết quả thủ công vào LIS (nếu có phiếu in) – Ghi sổ giấy tạm thời để cập nhật sau</td></tr>
+          <tr><td><b>LIS bị treo hoặc chậm</b></td><td>Tắt/mở lại phần mềm – Dùng máy khác để thao tác – Tạm dùng file Excel để theo dõi kết quả trước khi cập nhật vào hệ thống</td></tr>
+        </tbody>
+      </table>
+
+      <div class="section-h3">📷 Khắc phục tạm thời phần mềm PACS</div>
+      <table class="doc-table">
+        <thead><tr><th>Sự cố</th><th>Khắc phục tạm thời</th></tr></thead>
+        <tbody>
+          <tr><td><b>Không hiển thị ảnh DICOM</b></td><td>Mở ảnh bằng phần mềm DICOM viewer cài sẵn (Ex: RadiAnt, MicroDicom) – Dùng máy khác mở thử ảnh</td></tr>
+          <tr><td><b>Không truyền ảnh từ máy chụp</b></td><td>Kiểm tra IP đích trong máy chụp – Lưu ảnh về USB hoặc máy trạm để upload thủ công sau</td></tr>
+          <tr><td><b>PACS server chậm hoặc treo</b></td><td>Mở ảnh trên máy trạm có cache ảnh tạm – In phim ra nếu cần chẩn đoán gấp</td></tr>
+        </tbody>
+      </table>
+
+      <!-- ===== PHẦN 6 ===== -->
+      <div id="s6" class="section-h2">6. Thông Tin Máy Chủ</div>
+      <div class="warn-box">⚠️ Thông tin này chỉ dành cho nhân viên IT được cấp quyền. Không chia sẻ ra ngoài.</div>
+      <table class="doc-table">
+        <thead><tr><th>STT</th><th>IP Máy Chủ</th><th>UserName</th><th>Nhiệm Vụ</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><code>192.168.1.88:4306</code></td><td>administrator</td><td>Chạy Webservice – Kết nối Pacs</td></tr>
+          <tr><td>2</td><td><code>192.168.1.77</code></td><td>administrator</td><td>Chạy EMR (ký điện tử) – Back up SQL – Lưu trữ tài liệu pdf EMR</td></tr>
+          <tr><td>3</td><td><code>192.168.1.66:4307</code></td><td>administrator</td><td>Chạy PM chấm công – Chạy dữ liệu PM Minh Lộ</td></tr>
+          <tr><td>4</td><td><code>171.244.142.238:53389</code></td><td>administrator</td><td>Máy chủ Cloud – Lưu trữ file backup SQL</td></tr>
+          <tr><td>5</td><td><code>192.168.1.5</code></td><td>ULTRAVIEW</td><td>Máy ký số bệnh viện và lưu trữ file XML đẩy cổng</td></tr>
+          <tr><td>6</td><td><code>192.168.1.99</code></td><td>Vào trình duyệt web</td><td>Máy chạy dữ liệu phần mềm EHC</td></tr>
+          <tr><td>7</td><td><code>192.168.1.120</code></td><td>administrator</td><td>Lưu trữ offline</td></tr>
+          <tr><td>8</td><td><code>192.168.1.22</code></td><td>administrator</td><td>Lưu trữ file mã hoá EMRRenc</td></tr>
+          <tr><td>9</td><td><code>192.168.1.20</code></td><td>Vào trình duyệt web</td><td>Máy chạy dữ liệu theo mô hình HA với máy 1.99</td></tr>
+          <tr><td>10</td><td><a href="https://gdbhyt.baohiemxahoi.gov.vn/" target="_blank">Cổng BHYT</a></td><td>40149_BV</td><td>Sử dụng đẩy API giám định BHYT</td></tr>
+        </tbody>
+      </table>
+
+      <!-- ===== PHẦN 7 ===== -->
+      <div id="s7" class="section-h2">7. Dải IP Theo Khu Vực (VLAN)</div>
+      <table class="doc-table">
+        <thead><tr><th>VLAN Name</th><th>Gateway</th><th>Subnet</th><th>DHCP Range</th></tr></thead>
+        <tbody>
+          <tr><td>LAN-A-T1</td><td>10.0.0.1</td><td>/22</td><td>10.0.0.100 – 10.0.3.250</td></tr>
+          <tr><td>LAN-A-T2</td><td>10.0.4.1</td><td>/22</td><td>10.0.4.100 – 10.0.7.250</td></tr>
+          <tr><td>LAN-A-T3</td><td>10.0.8.1</td><td>/22</td><td>10.0.8.100 – 10.0.11.250</td></tr>
+          <tr><td>LAN-A-T4</td><td>10.0.12.1</td><td>/22</td><td>10.0.12.100 – 10.0.15.250</td></tr>
+          <tr><td>LAN-A-T5</td><td>10.0.16.1</td><td>/22</td><td>10.0.16.100 – 10.0.19.250</td></tr>
+          <tr><td>LAN-A-T6</td><td>10.0.20.1</td><td>/22</td><td>10.0.20.100 – 10.0.23.250</td></tr>
+          <tr><td>LAN-A-T7</td><td>10.0.24.1</td><td>/22</td><td>10.0.24.100 – 10.0.27.250</td></tr>
+          <tr><td>LAN-A-T8</td><td>10.0.28.1</td><td>/22</td><td>10.0.28.100 – 10.0.31.250</td></tr>
+          <tr><td>WIFI-CBNV-A-T1</td><td>10.1.0.1</td><td>/22</td><td>10.1.0.100 - 10.1.3.250</td></tr>
+          <tr><td>WIFI-CBNV-A-T2</td><td>10.1.4.1</td><td>/22</td><td>10.1.4.100 - 10.1.7.250</td></tr>
+          <tr><td>WIFI-CBNV-A-T3</td><td>10.1.8.1</td><td>/22</td><td>10.1.8.100 – 10.1.11.250</td></tr>
+          <tr><td>WIFI-CBNV-A-T4</td><td>10.1.12.1</td><td>/22</td><td>10.1.12.100 – 10.1.15.250</td></tr>
+          <tr><td>WIFI-CBNV-A-T5</td><td>10.1.16.1</td><td>/22</td><td>10.1.16.100 – 10.1.19.250</td></tr>
+          <tr><td>WIFI-CBNV-A-T6</td><td>10.1.20.1</td><td>/22</td><td>10.1.20.100 – 10.1.23.250</td></tr>
+          <tr><td>WIFI-CBNV-A-T7</td><td>10.1.24.1</td><td>/22</td><td>10.1.24.100 – 10.1.27.250</td></tr>
+          <tr><td>WIFI-CBNV-A-T8</td><td>10.1.28.1</td><td>/22</td><td>10.1.28.100 – 10.0.31.250</td></tr>
+          <tr><td>WIFI-BGD</td><td>10.200.10.1</td><td>/24</td><td>10.200.10.100 - 10.200.10.250</td></tr>
+          <tr><td>WIFI-GUEST-A-T1</td><td>10.2.0.1</td><td>/22</td><td>10.2.0.100 – 10.1.3.250</td></tr>
+          <tr><td>WIFI-GUEST-A-T2</td><td>10.2.4.1</td><td>/22</td><td>10.2.4.100 – 10.1.7.250</td></tr>
+          <tr><td>WIFI-GUEST-A-T3</td><td>10.2.8.1</td><td>/22</td><td>10.2.8.100 – 10.1.11.250</td></tr>
+          <tr><td>WIFI-GUEST-A-T4</td><td>10.2.12.1</td><td>/22</td><td>10.2.12.100 – 10.1.15.250</td></tr>
+          <tr><td>WIFI-GUEST-A-T5</td><td>10.2.16.1</td><td>/22</td><td>10.2.16.100 – 10.1.19.250</td></tr>
+          <tr><td>WIFI-GUEST-A-T6</td><td>10.2.20.1</td><td>/22</td><td>10.2.20.100 – 10.1.23.250</td></tr>
+          <tr><td>WIFI-GUEST-A-T7</td><td>10.2.24.1</td><td>/22</td><td>10.2.24.100 – 10.1.27.250</td></tr>
+          <tr><td>WIFI-GUEST-A-T8</td><td>10.2.28.1</td><td>/22</td><td>10.2.28.100 – 10.1.31.250</td></tr>
+          <tr><td>LAN-B-T1</td><td>20.0.0.1</td><td>/22</td><td>20.0.0.100 - 20.0.3.250</td></tr>
+          <tr><td>LAN-B-T2</td><td>20.0.4.1</td><td>/22</td><td>20.0.4.100 - 20.0.7.250</td></tr>
+          <tr><td>LAN-B-T3</td><td>20.0.8.1</td><td>/22</td><td>20.0.8.100 - 20.0.11.250</td></tr>
+          <tr><td>LAN-B-T4</td><td>20.0.12.1</td><td>/22</td><td>20.0.12.100 - 20.0.15.250</td></tr>
+          <tr><td>LAN-B-T5</td><td>20.0.16.1</td><td>/22</td><td>20.0.16.100 - 20.0.19.250</td></tr>
+          <tr><td>LAN-B-T6</td><td>20.0.20.1</td><td>/22</td><td>20.0.20.100 - 20.0.23.250</td></tr>
+          <tr><td>LAN-B-T7</td><td>20.0.24.1</td><td>/22</td><td>20.0.24.100 - 20.0.27.250</td></tr>
+          <tr><td>LAN-B-T8</td><td>20.0.28.1</td><td>/22</td><td>20.0.28.100 - 20.0.31.250</td></tr>
+          <tr><td>WIFI-CBNV-B-T1</td><td>20.1.0.1</td><td>/22</td><td>20.1.0.100 - 20.1.3.250</td></tr>
+          <tr><td>WIFI-CBNV-B-T2</td><td>20.1.4.1</td><td>/22</td><td>20.1.4.100 - 20.1.7.250</td></tr>
+          <tr><td>WIFI-CBNV-B-T3</td><td>20.1.8.1</td><td>/22</td><td>20.1.8.180 - 20.1.11.250</td></tr>
+          <tr><td>WIFI-CBNV-B-T4</td><td>20.1.12.1</td><td>/22</td><td>20.1.12.100 - 20.1.15.250</td></tr>
+          <tr><td>WIFI-CBNV-B-T5</td><td>20.1.16.1</td><td>/22</td><td>20.1.16.100 - 20.1.19.250</td></tr>
+          <tr><td>WIFI-CBNV-B-T6</td><td>20.1.20.1</td><td>/22</td><td>20.1.20.100 - 20.1.23.250</td></tr>
+          <tr><td>WIFI-CBNV-B-T7</td><td>20.1.24.1</td><td>/22</td><td>20.1.24.100 - 20.1.27.250</td></tr>
+          <tr><td>WIFI-CBNV-B-T8</td><td>20.1.28.1</td><td>/22</td><td>20.1.28.100 - 20.1.31.250</td></tr>
+          <tr><td>WIFI-GUEST-B-T1 đến T8</td><td>20.2.x.1</td><td>/22</td><td>20.2.x.100 – 20.2.x.250</td></tr>
+          <tr><td>Trung Tâm Xạ Trị</td><td>172.16.0.1</td><td>/22</td><td>172.16.0.100 - 172.16.3.254</td></tr>
+        </tbody>
+      </table>
+
+    </div><!-- /doc-card -->
+  </div><!-- /page-tailieu -->
+
+  <!-- ==================== TRANG ĐANG PHÁT TRIỂN ==================== -->
+  <div class="page" id="page-dev">
+    <div class="dev-page">
+      <div class="dev-icon">⚙️</div>
+      <div class="dev-title">Đang Phát Triển</div>
+      <div class="dev-desc">Tính năng này đang được xây dựng.<br>Vui lòng quay lại sau!</div>
+      <div style="margin-top:30px;color:#aaa;font-size:13px;">© phongCNTT.id.vn</div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div id="footerBox" style="background:#fff;border-radius:10px;box-shadow:0 4px 15px rgba(0,0,0,0.2);padding:15px;text-align:center;margin:20px 0;font-family:sans-serif;">
+    <h3 style="color:red;margin:0;font-size:0.9rem;">© phongCNTT.id.vn _ BV Ung Bướu Nghệ An</h3>
+  </div>
+
+</div><!-- /container -->
+
+<!-- Nhạc nền -->
+<audio id="bgm" loop preload="none"><source src="/quanly/music/nhacnen.mp3" type="audio/mpeg"></audio>
+
+<!-- Nút nhạc -->
+<button id="musicBtn" title="Bật/Tắt nhạc nền">🎵</button>
+
+<!-- Bong bóng thông báo -->
+<div id="notifBubble">
+  <div class="notif-avatar">🔔</div>
+  <div class="notif-body">
+    <div class="notif-title">Phòng CNTT - Thông Báo</div>
+    <div class="notif-msg" id="notifMsg"></div>
+  </div>
+  <button class="notif-close" onclick="closeNotif()">✕</button>
+</div>
+
+
+
+<script>
+/* ===== ĐỒNG HỒ ===== */
+var clkEl = document.getElementById('clock');
+setInterval(function(){
+  var d = new Date();
+  clkEl.innerText =
+    d.toLocaleDateString('vi-VN',{weekday:'long'}) + ' - ' +
+    d.toLocaleDateString('vi-VN') + ' - ' +
+    d.toLocaleTimeString('vi-VN');
+}, 1000);
+
+/* ===== ĐIỀU HƯỚNG TRANG (SPA - không mở tab mới) ===== */
+var currentPage = 'home';
+
+function goPage(name){
+  // Ẩn tất cả trang
+  document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
+  // Hiện trang được chọn
+  var target = document.getElementById('page-' + name);
+  if(target) target.classList.add('active');
+  currentPage = name;
+
+  // Bỏ active tất cả nút menu
+  document.querySelectorAll('.menu-btn[id^="btn-"]').forEach(function(b){ b.classList.remove('btn-active'); });
+  var activeBtn = document.getElementById('btn-' + name);
+  if(activeBtn) activeBtn.classList.add('btn-active');
+
+  // Cuộn lên đầu trang
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function scrollTo(id){
+  var el = document.getElementById(id);
+  if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  return false;
+}
+
+/* ===== BANNER SLIDER ===== */
+var sl = document.getElementById('slides'), si = 0;
+function nextSlide(){
+  var st = sl.children.length;
+  si = (si+1)%st;
+  sl.style.transform = 'translateX(-'+si*100+'%)';
+}
+setInterval(nextSlide, 6000);
+var sx = 0;
+sl.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; });
+sl.addEventListener('touchend',   function(e){
+  var ex = e.changedTouches[0].clientX;
+  if(sx - ex > 50) nextSlide();
+  if(ex - sx > 50){ si = (si-1+sl.children.length+sl.children.length)%sl.children.length; sl.style.transform='translateX(-'+si*100+'%)'; }
+});
+
+/* ===== MỞ APP EHEAL ===== */
+function openEheal(){
+  var ua = navigator.userAgent;
+  var ai = 'intent://home#Intent;scheme=eheal;package=com.vn.hissoft.ehealvn;S.browser_fallback_url=https://play.google.com/store/apps/details?id=com.vn.hissoft.ehealvn;end';
+  var is = 'eheal://home';
+  var ip = 'https://apps.apple.com/vn/app/eheal/id6478948474';
+  if(/android/i.test(ua)) window.location.href = ai;
+  else if(/iPhone|iPad|iPod/i.test(ua)){ window.location.href = is; setTimeout(function(){ window.location.href = ip; }, 1200); }
+  else window.location.href = ai;
+}
+
+/* ===== ZALO / GỌI ĐIỆN ===== */
+function openZaloPC(phone){
+  var iframe = document.createElement('iframe');
+  iframe.style.display = 'none';
+  document.body.appendChild(iframe);
+  iframe.src = 'zalo://app/profile/' + phone;
+  setTimeout(function(){ document.body.removeChild(iframe); window.open('https://zalo.me/'+phone,'_blank'); }, 1500);
+}
+function makeLink(phone, label){
+  var clean = phone.replace(/\D/g,'');
+  var isMobile = /android|iphone|ipad|ipod/i.test(navigator.userAgent);
+  if(isMobile) return '<a href="tel:'+clean+'" style="color:#fff;text-decoration:none">'+label+'</a>';
+  else return '<a href="#" onclick="openZaloPC(\''+clean+'\');return false;" style="color:#fff;text-decoration:none;cursor:pointer">'+label+'</a>';
+}
+
+/* ===== LỊCH TRỰC TỰ NHẢY 8H ===== */
+(function(){
+  var loop = [
+    {name:'1. Phan Văn Đức',        phone:'0977.333.645'},
+    {name:'2. Nguyễn Đình Tuấn',   phone:'0911.926.256'},
+    {name:'3. Bành Đức Nam',        phone:'0911.31.8787'},
+    {name:'4. Nguyễn Văn Hải',     phone:'0918.469.456'},
+    {name:'5. Mai Tuấn Nghĩa',     phone:'0394.727.004'},
+    {name:'6. Lâm Lý Mạnh',        phone:'0976.631.096'},
+    {name:'7. Nguyễn Quốc Khánh',  phone:'0912.311.777'},
+    {name:'8. Lê Hoài Phong',      phone:'0945.543.444'},
+    {name:'9. Võ Quốc Vượng',      phone:'0968.779.460'},
+    {name:'10. Nguyễn Mạnh Hùng',  phone:'0965.962.959'},
+    {name:'11. Đặng Quang Thắng',  phone:'0866.573.502'},
+    {name:'12. Trần Quốc Bảo',     phone:'0799.567.222'}
+  ];
+  var ORIGIN = new Date('2026-05-18T00:00:00'), ORIGIN_IDX = 0;
+  function getTruc(date){
+    var d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+    var diff = Math.round((d - ORIGIN) / 86400000);
+    var i = ((ORIGIN_IDX + diff) % loop.length + loop.length) % loop.length;
+    return loop[i];
+  }
+  function hienThiAuto(){
+    var now = new Date();
+    var ngay = now.getHours() >= 8 ? now : new Date(now - 86400000);
+    var p = getTruc(ngay);
+    var el = document.getElementById('mainUser');
+    if(el) el.innerHTML = makeLink(p.phone, p.name + ' - ' + p.phone);
+  }
+  fetch('quanly/data.json?t=' + Date.now())
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      var el = document.getElementById('mainUser');
+      if(data.main && data.main.trim() !== ''){
+        if(el) el.innerHTML = makeLink(data.main.split(' - ')[1]||'', data.main);
+      } else { hienThiAuto(); }
+    }).catch(function(){ hienThiAuto(); });
+})();
+
+function updateLabel(){
+  var now = new Date(), day = now.getDay(), cur = now.getHours()*60 + now.getMinutes();
+  var lb = document.getElementById('labelUser');
+  if(!lb) return;
+  if(day >= 1 && day <= 5 && cur >= 480 && cur <= 960){
+    lb.innerText = 'Người trực tiếp theo:'; lb.style.color = '#336633';
+  } else {
+    lb.innerText = 'Người Trực:'; lb.style.color = 'red';
+  }
+}
+setInterval(updateLabel, 1000);
+updateLabel();
+
+/* ===== NHẠC NỀN ===== */
+var audio = document.getElementById('bgm');
+var isMuted = false;
+function playAudio(){ if(isMuted) return; var p = audio.play(); if(p !== undefined) p.catch(function(){}); }
+function stopAudio(){ audio.pause(); }
+document.addEventListener('visibilitychange', function(){ document.hidden ? stopAudio() : playAudio(); });
+document.addEventListener('DOMContentLoaded', function(){
+  var musicBtn = document.getElementById('musicBtn');
+  if(!musicBtn) return;
+  musicBtn.addEventListener('click', function(){
+    isMuted = !isMuted;
+    if(isMuted){ stopAudio(); musicBtn.textContent='🔇'; musicBtn.classList.add('muted'); musicBtn.title='Bật nhạc nền'; }
+    else { playAudio(); musicBtn.textContent='🎵'; musicBtn.classList.remove('muted'); musicBtn.title='Tắt nhạc nền'; }
+  });
+  document.addEventListener('click', function(e){ playAudio(); }, {once: true});
+});
+
+/* ===== THÔNG BÁO ===== */
+function closeNotif(){
+  var b = document.getElementById('notifBubble');
+  b.classList.remove('show'); b.style.display = 'none';
+}
+function showNotification(msg, seconds){
+  if(!msg || msg.trim() === '') return;
+  var b = document.getElementById('notifBubble');
+  var m = document.getElementById('notifMsg');
+  m.innerText = msg;
+  b.classList.add('show');
+  if(seconds > 0) setTimeout(closeNotif, seconds * 1000);
+}
+setTimeout(function(){
+  fetch('quanly/data.json?t=' + Date.now())
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      var msg = data.notification || '';
+      var secs = parseInt(data.notifSeconds) || 5;
+      if(msg.trim() !== '') showNotification(msg, secs);
+    }).catch(function(){});
+}, 800);
+
+/* ===== CHẶN DEVTOOLS ===== */
+function showPopup(){
+  var p = document.getElementById('popup'), o = document.getElementById('overlay');
+  o.style.display='block'; p.classList.add('show');
+  setTimeout(function(){ p.classList.remove('show'); o.style.display='none'; }, 2000);
+}
+document.addEventListener('contextmenu', function(e){ e.preventDefault(); showPopup(); });
+document.addEventListener('keydown', function(e){
+  if(e.key==='F12'){ e.preventDefault(); showPopup(); }
+  if(e.ctrlKey && e.key.toLowerCase()==='u'){ e.preventDefault(); showPopup(); }
+  if(e.ctrlKey && e.shiftKey && ['i','j','c'].includes(e.key.toLowerCase())){ e.preventDefault(); showPopup(); }
+});
+
+/* ===== HASH ROUTING (tuỳ chọn) ===== */
+window.addEventListener('hashchange', function(){
+  var h = location.hash.replace('#','');
+  if(['lichtruc','tailieu','dev','home'].includes(h)) goPage(h);
+});
+if(location.hash) {
+  var h = location.hash.replace('#','');
+  if(['lichtruc','tailieu','dev','home'].includes(h)) setTimeout(function(){ goPage(h); }, 100);
+}
+</script>
+
+</body>
+</html>
